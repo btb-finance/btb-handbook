@@ -6,7 +6,7 @@ Everything about BTB Finance in one place: what it is, how it works, the numbers
 
 ## What BTB is, in one paragraph
 
-BTB Finance is a liquidity app and a public API. It finds the pools worth providing liquidity to on 50+ chains and Solana, shows what LPs really earned there (measured on chain, not estimated), adds liquidity at the best price, and can manage the range afterwards. Every feature is also a tool that any AI app (Claude, ChatGPT and others) can use through the BTB MCP connector. Nothing is signed by BTB: every action is dry run first and signed by the user in their own wallet. Every Friday, people who used the app share a reward pool in BTB by points. BTB also runs PSX Lens, a Pakistan Stock Exchange site and API.
+BTB Finance is a liquidity app and a public API. It finds the pools worth providing liquidity to on 15 chains including Solana, reads wallets on 50+ chains, shows what LPs really earned there (measured on chain, not estimated), adds liquidity at the best price, and can manage the range afterwards. Every feature is also a tool that any AI app (Claude, ChatGPT and others) can use through the BTB MCP connector. Nothing is signed by BTB: every action is dry run first and signed by the user in their own wallet. Every Friday, people who used the app share a reward pool in BTB by points. BTB also runs PSX Lens, a Pakistan Stock Exchange site and API.
 
 ## Start here
 

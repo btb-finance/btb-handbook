@@ -4,7 +4,7 @@ What works where, as of 15 December 2026. The app is the source of truth; update
 
 | Feature | Chains | DEXes |
 |---------|--------|-------|
-| Pools (see pools) | 50+ chains, including Ethereum, Base, BNB Chain, Robinhood Chain, Arc, Arbitrum, Optimism, Polygon, Unichain, Ink, Gnosis, Monad, and Solana | Most concentrated liquidity DEXes on those chains; on Solana: Orca, Raydium, Meteora |
+| Pools (see pools) | 15 chains: Ethereum, Base, BNB Chain, Robinhood Chain, Arc, Arbitrum, Optimism, Unichain, Avalanche, Ink, Polygon, Monad, HyperEVM, Solana and Sui (Sui read only). Wallet reads cover 50+ EVM chains plus Solana | Most concentrated liquidity DEXes on those chains; on Solana: Orca, Raydium, Meteora |
 | Add LP in the app | Ethereum, Base, BNB Chain, Robinhood Chain, Arc, Arbitrum, Optimism, Polygon, Avalanche, Unichain, **Solana** | EVM: Uniswap V3 and its forks (Pancake, SushiSwap, Giga), **Uniswap V4 pools without hooks**, Aerodrome Slipstream (old) and Aero, Ramses, UP, Alandale, Metric (where each one is deployed). Solana: **Orca Whirlpools and Raydium concentrated pools**. Meteora is next |
 | Zap (any token into a position) | Same as Add LP; on Solana through Jupiter swaps first | Same as Add LP |
 | LP positions in Portfolio | Every EVM chain we read, and Solana | EVM position NFTs; Solana: Orca and Raydium (Meteora not yet) |
