@@ -4,7 +4,10 @@ How BTB videos get made. The code lives in the private BTB video repo; ask the C
 
 ## The setup
 
-- **Tool:** Remotion (videos written in React code). Never screen recordings or screenshots of other apps.
+- **Two kinds of video since 19 December 2026:**
+  - **Product videos** are narrated screen recordings of our own live site (the first: funding rate arbitrage on /funding; then pools, intel, scanners, RWA). A script drives a real browser frame by frame at 1080p, with a drawn cursor, highlight rings, captions and an end card, timed to an ElevenLabs voice (Aishwarya). Code and settings: `screen/` in the video repo.
+  - **Story and meme videos** stay in Remotion (videos written in React code), as below.
+- Never record or screenshot other companies' apps.
 - **Style:** storybook. Cream paper texture, drawn scenes (hills, sun, clouds, night sky), handwritten titles, confetti, 60 fps. The BTB logo is the mascot, with eyes above the BB mark.
 - **Voice:** Kokoro text to speech, voice `af_heart`. Music and sound are made in code, so nothing needs a license. Voice sits about 13 dB above the music; loudness normalised to −16 LUFS.
 - **Rendered files** go to the team drive, never into git.

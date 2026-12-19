@@ -8,10 +8,13 @@ Everything the BTB site can do is first a **tool** in the public API. The site, 
 |--------|---------|-------------|
 | MCP connector (full) | `https://mcp.btb.finance/mcp` | Claude, ChatGPT and other AI apps. No login needed |
 | MCP connector (data only) | `https://mcp.btb.finance/mcp/data` | Phone widgets and anything that must not build transactions. Read-only tools only |
-| REST | `https://mcp.btb.finance/api/v1/tools/{tool}` (POST a JSON body), plus short routes in `/openapi.json` | Scripts, apps, other companies |
+| MCP connector (one group) | `https://mcp.btb.finance/mcp/{group}`, e.g. `/mcp/pool` | Apps that only need one subject |
+| REST | `https://mcp.btb.finance/api/v1/{group}/{action}` (e.g. `/api/v1/pool/top`), the older `/api/v1/tools/{tool}`, and every route in `/openapi.json` | Scripts, apps, other companies |
 | Local | `btb-api --stdio` | MCP clients that run servers on the user's own machine |
 
 Docs for developers: mcp.btb.finance/developers and /developers/examples. A playground: /try. Listings: the Official MCP Registry and Glama.
+
+Since 17 December the connector lists grouped tools: token, pool, yield, lend, wallet, perps, stocks, scan, market, contract, build, tx, btb and manage, plus `find_tool` to find the right action. Each group holds many actions. Old tool names still work over MCP and REST with the same answers.
 
 Do not write a number of tools anywhere (posts, listings, docs): the list keeps growing. Say "tools" or "every tool".
 
@@ -21,6 +24,8 @@ Do not write a number of tools anywhere (posts, listings, docs): the list keeps 
 - **Wallets:** balances and positions across many protocols on EVM chains and Solana, LP positions with fees, activity, approvals, profit and loss.
 - **Tokens:** find any token, safety checks, holders, prices.
 - **Building transactions:** swaps, bridges, add and withdraw liquidity, zaps, lending, borrowing, vaults, token launches, fee claims, any contract call.
+- **Tokenized stocks:** every issuer's tokens grouped by the real stock, markets, venues, networks, and stock perpetuals.
+- **Arbitrage scanners (read only):** funding rates and basis, price gaps, depegs, new listings.
 - **Other data:** Hyperliquid perps, Polymarket, gas, ENS names, DeFi hacks, stablecoin flows, market sentiment.
 - **PSX Lens:** Pakistan Stock Exchange data, same server (see [PSX Lens](psx-lens.md)).
 

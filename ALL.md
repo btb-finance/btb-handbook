@@ -138,6 +138,18 @@ Old paths (/discover, /dashboard, /agent, /bridge and others) redirect to the ne
 
 A month of work, in one place. Each line points to the page that now explains it. Newest first.
 
+## December 16 to 19
+
+- **Grouped tools.** The MCP connector now lists a few grouped tools (token, pool, yield, lend, wallet, perps, stocks, scan, market, contract, build, tx, btb, manage) plus `find_tool`, about a tenth of the old size, so AI apps load it faster. Old tool names still work. Each group also has its own address (`/mcp/pool` and so on) and REST routes (`/api/v1/<group>/<action>`). See API and MCP.
+- **Tokenized stocks tracker.** Pages for venues, networks, issuers and perpetuals, with Coinbase as a new source and "N of M markets reporting" shown honestly.
+- **Arbitrage scanners** (read only): funding rate and basis across perp venues, price gaps, depeg watch, new listings. Pages: /funding, /scanners, /intel. Trades would only ever run through the user's own BTB Smart Account.
+- **Token scan rebuilt:** grades, supply concentration, holder groups and charts on /scan, from the new `token_scan` tool.
+- **Earn pages per asset:** /earn/usdc, /earn/eth, /earn/sol and more.
+- **Solana:** transactions that need several signers, and a relay to send them.
+- **Agent discovery:** an Agentic Resource Discovery file at `/.well-known/ard.json`.
+
+These pages are live at mcp.btb.finance. btb.finance still shows the old app until the domain switch.
+
 ## December 15
 
 - **Solana liquidity in the app.** Add LP now works on Solana for Orca and Raydium concentrated pools, through the same deposit tool and the same Add LP page as EVM chains. Solana LP positions show in Portfolio with their fees. "Zap from any Solana token" swaps any token into a position first. Meteora is next. See chains and DEXes.
@@ -193,10 +205,13 @@ Everything the BTB site can do is first a **tool** in the public API. The site, 
 |--------|---------|-------------|
 | MCP connector (full) | `https://mcp.btb.finance/mcp` | Claude, ChatGPT and other AI apps. No login needed |
 | MCP connector (data only) | `https://mcp.btb.finance/mcp/data` | Phone widgets and anything that must not build transactions. Read-only tools only |
-| REST | `https://mcp.btb.finance/api/v1/tools/{tool}` (POST a JSON body), plus short routes in `/openapi.json` | Scripts, apps, other companies |
+| MCP connector (one group) | `https://mcp.btb.finance/mcp/{group}`, e.g. `/mcp/pool` | Apps that only need one subject |
+| REST | `https://mcp.btb.finance/api/v1/{group}/{action}` (e.g. `/api/v1/pool/top`), the older `/api/v1/tools/{tool}`, and every route in `/openapi.json` | Scripts, apps, other companies |
 | Local | `btb-api --stdio` | MCP clients that run servers on the user's own machine |
 
 Docs for developers: mcp.btb.finance/developers and /developers/examples. A playground: /try. Listings: the Official MCP Registry and Glama.
+
+Since 17 December the connector lists grouped tools: token, pool, yield, lend, wallet, perps, stocks, scan, market, contract, build, tx, btb and manage, plus `find_tool` to find the right action. Each group holds many actions. Old tool names still work over MCP and REST with the same answers.
 
 Do not write a number of tools anywhere (posts, listings, docs): the list keeps growing. Say "tools" or "every tool".
 
@@ -206,6 +221,8 @@ Do not write a number of tools anywhere (posts, listings, docs): the list keeps 
 - **Wallets:** balances and positions across many protocols on EVM chains and Solana, LP positions with fees, activity, approvals, profit and loss.
 - **Tokens:** find any token, safety checks, holders, prices.
 - **Building transactions:** swaps, bridges, add and withdraw liquidity, zaps, lending, borrowing, vaults, token launches, fee claims, any contract call.
+- **Tokenized stocks:** every issuer's tokens grouped by the real stock, markets, venues, networks, and stock perpetuals.
+- **Arbitrage scanners (read only):** funding rates and basis, price gaps, depegs, new listings.
 - **Other data:** Hyperliquid perps, Polymarket, gas, ENS names, DeFi hacks, stablecoin flows, market sentiment.
 - **PSX Lens:** Pakistan Stock Exchange data, same server (see PSX Lens).
 
@@ -830,7 +847,10 @@ How BTB videos get made. The code lives in the private BTB video repo; ask the C
 
 ## The setup
 
-- **Tool:** Remotion (videos written in React code). Never screen recordings or screenshots of other apps.
+- **Two kinds of video since 19 December 2026:**
+  - **Product videos** are narrated screen recordings of our own live site (the first: funding rate arbitrage on /funding; then pools, intel, scanners, RWA). A script drives a real browser frame by frame at 1080p, with a drawn cursor, highlight rings, captions and an end card, timed to an ElevenLabs voice (Aishwarya). Code and settings: `screen/` in the video repo.
+  - **Story and meme videos** stay in Remotion (videos written in React code), as below.
+- Never record or screenshot other companies' apps.
 - **Style:** storybook. Cream paper texture, drawn scenes (hills, sun, clouds, night sky), handwritten titles, confetti, 60 fps. The BTB logo is the mascot, with eyes above the BB mark.
 - **Voice:** Kokoro text to speech, voice `af_heart`. Music and sound are made in code, so nothing needs a license. Voice sits about 13 dB above the music; loudness normalised to −16 LUFS.
 - **Rendered files** go to the team drive, never into git.

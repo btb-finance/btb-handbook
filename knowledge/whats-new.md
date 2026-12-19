@@ -2,6 +2,18 @@
 
 A month of work, in one place. Each line points to the page that now explains it. Newest first.
 
+## December 16 to 19
+
+- **Grouped tools.** The MCP connector now lists a few grouped tools (token, pool, yield, lend, wallet, perps, stocks, scan, market, contract, build, tx, btb, manage) plus `find_tool`, about a tenth of the old size, so AI apps load it faster. Old tool names still work. Each group also has its own address (`/mcp/pool` and so on) and REST routes (`/api/v1/<group>/<action>`). See [API and MCP](api-and-mcp.md).
+- **Tokenized stocks tracker.** Pages for venues, networks, issuers and perpetuals, with Coinbase as a new source and "N of M markets reporting" shown honestly.
+- **Arbitrage scanners** (read only): funding rate and basis across perp venues, price gaps, depeg watch, new listings. Pages: /funding, /scanners, /intel. Trades would only ever run through the user's own BTB Smart Account.
+- **Token scan rebuilt:** grades, supply concentration, holder groups and charts on /scan, from the new `token_scan` tool.
+- **Earn pages per asset:** /earn/usdc, /earn/eth, /earn/sol and more.
+- **Solana:** transactions that need several signers, and a relay to send them.
+- **Agent discovery:** an Agentic Resource Discovery file at `/.well-known/ard.json`.
+
+These pages are live at mcp.btb.finance. btb.finance still shows the old app until the domain switch.
+
 ## December 15
 
 - **Solana liquidity in the app.** Add LP now works on Solana for Orca and Raydium concentrated pools, through the same deposit tool and the same Add LP page as EVM chains. Solana LP positions show in Portfolio with their fees. "Zap from any Solana token" swaps any token into a position first. Meteora is next. See [chains and DEXes](chains-and-dexes.md).
